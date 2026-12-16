@@ -1,0 +1,52 @@
+
+import { Body, Controller, Get, Post,Param,Query,Delete,UseGuards, } from '@nestjs/common';
+import { PatientsService } from './patients.service.js';
+import { CreatePatientDto } from './dto/create-patient.dto.js';
+//import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from '../common/guards/auth.guard.js';
+import { RoleGuard } from '../common/guards/role.guard.js';
+import { Roles } from '../common/decorators/roles.decorator.js';
+
+@Controller('patients')
+@UseGuards(AuthGuard)
+export class PatientsController {
+  constructor(
+    private readonly patientsService: PatientsService,
+  ) {}
+
+  @Get()
+  getAllPatients() {
+    return this.patientsService.getAllPatients();
+  }
+
+  @Post()
+  createPatient(@Body() data: CreatePatientDto) {
+    return this.patientsService.createPatient(data);
+  }
+
+  @Get('filter')
+getPatientsByGender(@Query('gender') gender: string) {
+  return this.patientsService.getPatientsByGender(gender);
+}
+@Get('my-details')
+@UseGuards(AuthGuard, RoleGuard)
+@Roles('PATIENT')
+getMyDetails() {
+  return this.patientsService.getAllPatients();
+}
+
+  @Get(':id')
+getPatientById(@Param('id') id: string) {
+  return this.patientsService.getPatientById(id);
+}
+
+
+@Delete(':id')
+@UseGuards(RoleGuard)
+@Roles('ADMIN')
+deletePatient(@Param('id') id: string) {
+  return this.patientsService.deletePatient(id);
+}
+
+}
+
