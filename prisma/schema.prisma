@@ -49,3 +49,20 @@ model Appointment {
   patient  Patient  @relation(fields: [patientId], references: [id])
   provider Provider @relation(fields: [providerId], references: [id])
 }
+
+
+enum UserRole {
+  ADMIN
+  DOCTOR
+  PATIENT
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  password     String
+  role         UserRole @default(PATIENT)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

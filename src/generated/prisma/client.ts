@@ -56,3 +56,8 @@ export type Provider = Prisma.ProviderModel
  * 
  */
 export type Appointment = Prisma.AppointmentModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel

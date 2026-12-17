@@ -1,11 +1,15 @@
 
-import { Body, Controller, Get, Post,Param,Query,Delete,UseGuards, } from '@nestjs/common';
+import { Body, Controller, Get, Post,Param,Query,Delete,UseGuards, UseInterceptors,} from '@nestjs/common';
 import { PatientsService } from './patients.service.js';
 import { CreatePatientDto } from './dto/create-patient.dto.js';
 //import { UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../common/guards/auth.guard.js';
 import { RoleGuard } from '../common/guards/role.guard.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
+import { PatientResponseInterceptor }
+from '../common/interceptors/patient-response.interceptor.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+
 
 @Controller('patients')
 @UseGuards(AuthGuard)
@@ -34,8 +38,13 @@ getPatientsByGender(@Query('gender') gender: string) {
 getMyDetails() {
   return this.patientsService.getAllPatients();
 }
+@Get('profile')
+getProfile(@CurrentUser() user: any) {
+  return user;
+}
 
   @Get(':id')
+  @UseInterceptors(PatientResponseInterceptor)
 getPatientById(@Param('id') id: string) {
   return this.patientsService.getPatientById(id);
 }
@@ -47,6 +56,7 @@ getPatientById(@Param('id') id: string) {
 deletePatient(@Param('id') id: string) {
   return this.patientsService.deletePatient(id);
 }
+
 
 }
 
