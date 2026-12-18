@@ -9,6 +9,8 @@ import { Roles } from '../common/decorators/roles.decorator.js';
 import { PatientResponseInterceptor }
 from '../common/interceptors/patient-response.interceptor.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+//import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
 
 @Controller('patients')
@@ -18,8 +20,9 @@ export class PatientsController {
     private readonly patientsService: PatientsService,
   ) {}
 
+    @UseGuards(JwtAuthGuard)
   @Get()
-  getAllPatients() {
+   getAllPatients() {
     return this.patientsService.getAllPatients();
   }
 
@@ -42,6 +45,20 @@ getMyDetails() {
 getProfile(@CurrentUser() user: any) {
   return user;
 }
+@Get('search')
+searchPatients(@Query('name') name: string) {
+  return this.patientsService.searchPatients(name);
+}
+@Get('pagination')
+getPatientsWithPagination(
+  @Query('page') page: string,
+  @Query('limit') limit: string,
+) {
+  return this.patientsService.getPatientsWithPagination(
+    Number(page) || 1,
+    Number(limit) || 10,
+  );
+}
 
   @Get(':id')
   @UseInterceptors(PatientResponseInterceptor)
@@ -56,6 +73,7 @@ getPatientById(@Param('id') id: string) {
 deletePatient(@Param('id') id: string) {
   return this.patientsService.deletePatient(id);
 }
+
 
 
 }

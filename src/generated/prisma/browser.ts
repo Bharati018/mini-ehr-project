@@ -37,3 +37,8 @@ export type Appointment = Prisma.AppointmentModel
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Department
+ * 
+ */
+export type Department = Prisma.DepartmentModel

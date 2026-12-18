@@ -3,6 +3,8 @@ import {
   IsString,
   IsNotEmpty,
   IsEmail,
+IsInt,
+IsOptional,
 } from 'class-validator';
 
 export class CreateProviderDto {
@@ -25,4 +27,8 @@ export class CreateProviderDto {
   @IsEmail()
   @IsNotEmpty()
   email!: string;
+
+  @IsInt()
+@IsOptional()
+departmentId?: number;
 }

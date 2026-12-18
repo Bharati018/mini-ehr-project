@@ -6,6 +6,7 @@ import {
   Post,
   Param,
   ParseIntPipe,
+  Query,
 } from '@nestjs/common';
 
 import { ProvidersService } from './providers.service.js';
@@ -28,6 +29,22 @@ export class ProvidersController {
   createProvider(@Body() data: CreateProviderDto) {
     return this.providersService.createProvider(data);
   }
+  @Get('search')
+searchProviders(@Query('name') name: string) {
+  return this.providersService.searchProviders(name);
+}
+@Get('specialization')
+getProvidersBySpecialization(
+  @Query('specialization') specialization: string,
+) {
+  return this.providersService.getProvidersBySpecialization(specialization);
+}
+@Get('department')
+getProvidersByDepartment(@Query('departmentId') departmentId: string) {
+  return this.providersService.getProvidersByDepartment(
+    Number(departmentId),
+  );
+}
 
   // Get provider by ID
   @Get(':id')
@@ -36,4 +53,5 @@ export class ProvidersController {
   ) {
     return this.providersService.getProviderById(id);
   }
+
 }

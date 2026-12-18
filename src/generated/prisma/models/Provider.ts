@@ -28,10 +28,12 @@ export type AggregateProvider = {
 
 export type ProviderAvgAggregateOutputType = {
   id: number | null
+  departmentId: number | null
 }
 
 export type ProviderSumAggregateOutputType = {
   id: number | null
+  departmentId: number | null
 }
 
 export type ProviderMinAggregateOutputType = {
@@ -43,6 +45,7 @@ export type ProviderMinAggregateOutputType = {
   email: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  departmentId: number | null
 }
 
 export type ProviderMaxAggregateOutputType = {
@@ -54,6 +57,7 @@ export type ProviderMaxAggregateOutputType = {
   email: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  departmentId: number | null
 }
 
 export type ProviderCountAggregateOutputType = {
@@ -65,16 +69,19 @@ export type ProviderCountAggregateOutputType = {
   email: number
   createdAt: number
   updatedAt: number
+  departmentId: number
   _all: number
 }
 
 
 export type ProviderAvgAggregateInputType = {
   id?: true
+  departmentId?: true
 }
 
 export type ProviderSumAggregateInputType = {
   id?: true
+  departmentId?: true
 }
 
 export type ProviderMinAggregateInputType = {
@@ -86,6 +93,7 @@ export type ProviderMinAggregateInputType = {
   email?: true
   createdAt?: true
   updatedAt?: true
+  departmentId?: true
 }
 
 export type ProviderMaxAggregateInputType = {
@@ -97,6 +105,7 @@ export type ProviderMaxAggregateInputType = {
   email?: true
   createdAt?: true
   updatedAt?: true
+  departmentId?: true
 }
 
 export type ProviderCountAggregateInputType = {
@@ -108,6 +117,7 @@ export type ProviderCountAggregateInputType = {
   email?: true
   createdAt?: true
   updatedAt?: true
+  departmentId?: true
   _all?: true
 }
 
@@ -206,6 +216,7 @@ export type ProviderGroupByOutputType = {
   email: string
   createdAt: Date
   updatedAt: Date
+  departmentId: number | null
   _count: ProviderCountAggregateOutputType | null
   _avg: ProviderAvgAggregateOutputType | null
   _sum: ProviderSumAggregateOutputType | null
@@ -240,7 +251,9 @@ export type ProviderWhereInput = {
   email?: Prisma.StringFilter<"Provider"> | string
   createdAt?: Prisma.DateTimeFilter<"Provider"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Provider"> | Date | string
+  departmentId?: Prisma.IntNullableFilter<"Provider"> | number | null
   appointments?: Prisma.AppointmentListRelationFilter
+  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
 }
 
 export type ProviderOrderByWithRelationInput = {
@@ -252,7 +265,9 @@ export type ProviderOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  department?: Prisma.DepartmentOrderByWithRelationInput
 }
 
 export type ProviderWhereUniqueInput = Prisma.AtLeast<{
@@ -267,7 +282,9 @@ export type ProviderWhereUniqueInput = Prisma.AtLeast<{
   specialization?: Prisma.StringFilter<"Provider"> | string
   createdAt?: Prisma.DateTimeFilter<"Provider"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Provider"> | Date | string
+  departmentId?: Prisma.IntNullableFilter<"Provider"> | number | null
   appointments?: Prisma.AppointmentListRelationFilter
+  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
 }, "id" | "phone" | "email">
 
 export type ProviderOrderByWithAggregationInput = {
@@ -279,6 +296,7 @@ export type ProviderOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProviderCountOrderByAggregateInput
   _avg?: Prisma.ProviderAvgOrderByAggregateInput
   _max?: Prisma.ProviderMaxOrderByAggregateInput
@@ -298,6 +316,7 @@ export type ProviderScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"Provider"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Provider"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Provider"> | Date | string
+  departmentId?: Prisma.IntNullableWithAggregatesFilter<"Provider"> | number | null
 }
 
 export type ProviderCreateInput = {
@@ -309,6 +328,7 @@ export type ProviderCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   appointments?: Prisma.AppointmentCreateNestedManyWithoutProviderInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutProvidersInput
 }
 
 export type ProviderUncheckedCreateInput = {
@@ -320,6 +340,7 @@ export type ProviderUncheckedCreateInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  departmentId?: number | null
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProviderInput
 }
 
@@ -332,6 +353,7 @@ export type ProviderUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointments?: Prisma.AppointmentUpdateManyWithoutProviderNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutProvidersNestedInput
 }
 
 export type ProviderUncheckedUpdateInput = {
@@ -343,6 +365,7 @@ export type ProviderUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  departmentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProviderNestedInput
 }
 
@@ -355,6 +378,7 @@ export type ProviderCreateManyInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  departmentId?: number | null
 }
 
 export type ProviderUpdateManyMutationInput = {
@@ -376,6 +400,7 @@ export type ProviderUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  departmentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type ProviderCountOrderByAggregateInput = {
@@ -387,10 +412,12 @@ export type ProviderCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
 }
 
 export type ProviderAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
 }
 
 export type ProviderMaxOrderByAggregateInput = {
@@ -402,6 +429,7 @@ export type ProviderMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
 }
 
 export type ProviderMinOrderByAggregateInput = {
@@ -413,10 +441,12 @@ export type ProviderMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
 }
 
 export type ProviderSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
 }
 
 export type ProviderScalarRelationFilter = {
@@ -424,8 +454,26 @@ export type ProviderScalarRelationFilter = {
   isNot?: Prisma.ProviderWhereInput
 }
 
+export type ProviderListRelationFilter = {
+  every?: Prisma.ProviderWhereInput
+  some?: Prisma.ProviderWhereInput
+  none?: Prisma.ProviderWhereInput
+}
+
+export type ProviderOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
@@ -446,6 +494,48 @@ export type ProviderUpdateOneRequiredWithoutAppointmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProviderUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.ProviderUpdateWithoutAppointmentsInput>, Prisma.ProviderUncheckedUpdateWithoutAppointmentsInput>
 }
 
+export type ProviderCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.ProviderCreateWithoutDepartmentInput, Prisma.ProviderUncheckedCreateWithoutDepartmentInput> | Prisma.ProviderCreateWithoutDepartmentInput[] | Prisma.ProviderUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.ProviderCreateOrConnectWithoutDepartmentInput | Prisma.ProviderCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.ProviderCreateManyDepartmentInputEnvelope
+  connect?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+}
+
+export type ProviderUncheckedCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.ProviderCreateWithoutDepartmentInput, Prisma.ProviderUncheckedCreateWithoutDepartmentInput> | Prisma.ProviderCreateWithoutDepartmentInput[] | Prisma.ProviderUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.ProviderCreateOrConnectWithoutDepartmentInput | Prisma.ProviderCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.ProviderCreateManyDepartmentInputEnvelope
+  connect?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+}
+
+export type ProviderUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.ProviderCreateWithoutDepartmentInput, Prisma.ProviderUncheckedCreateWithoutDepartmentInput> | Prisma.ProviderCreateWithoutDepartmentInput[] | Prisma.ProviderUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.ProviderCreateOrConnectWithoutDepartmentInput | Prisma.ProviderCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.ProviderUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.ProviderUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.ProviderCreateManyDepartmentInputEnvelope
+  set?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  disconnect?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  delete?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  connect?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  update?: Prisma.ProviderUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.ProviderUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.ProviderUpdateManyWithWhereWithoutDepartmentInput | Prisma.ProviderUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.ProviderScalarWhereInput | Prisma.ProviderScalarWhereInput[]
+}
+
+export type ProviderUncheckedUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.ProviderCreateWithoutDepartmentInput, Prisma.ProviderUncheckedCreateWithoutDepartmentInput> | Prisma.ProviderCreateWithoutDepartmentInput[] | Prisma.ProviderUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.ProviderCreateOrConnectWithoutDepartmentInput | Prisma.ProviderCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.ProviderUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.ProviderUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.ProviderCreateManyDepartmentInputEnvelope
+  set?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  disconnect?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  delete?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  connect?: Prisma.ProviderWhereUniqueInput | Prisma.ProviderWhereUniqueInput[]
+  update?: Prisma.ProviderUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.ProviderUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.ProviderUpdateManyWithWhereWithoutDepartmentInput | Prisma.ProviderUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.ProviderScalarWhereInput | Prisma.ProviderScalarWhereInput[]
+}
+
 export type ProviderCreateWithoutAppointmentsInput = {
   firstName: string
   lastName: string
@@ -454,6 +544,7 @@ export type ProviderCreateWithoutAppointmentsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  department?: Prisma.DepartmentCreateNestedOneWithoutProvidersInput
 }
 
 export type ProviderUncheckedCreateWithoutAppointmentsInput = {
@@ -465,6 +556,7 @@ export type ProviderUncheckedCreateWithoutAppointmentsInput = {
   email: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  departmentId?: number | null
 }
 
 export type ProviderCreateOrConnectWithoutAppointmentsInput = {
@@ -491,9 +583,120 @@ export type ProviderUpdateWithoutAppointmentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneWithoutProvidersNestedInput
 }
 
 export type ProviderUncheckedUpdateWithoutAppointmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  specialization?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  departmentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type ProviderCreateWithoutDepartmentInput = {
+  firstName: string
+  lastName: string
+  specialization: string
+  phone: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutProviderInput
+}
+
+export type ProviderUncheckedCreateWithoutDepartmentInput = {
+  id?: number
+  firstName: string
+  lastName: string
+  specialization: string
+  phone: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutProviderInput
+}
+
+export type ProviderCreateOrConnectWithoutDepartmentInput = {
+  where: Prisma.ProviderWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProviderCreateWithoutDepartmentInput, Prisma.ProviderUncheckedCreateWithoutDepartmentInput>
+}
+
+export type ProviderCreateManyDepartmentInputEnvelope = {
+  data: Prisma.ProviderCreateManyDepartmentInput | Prisma.ProviderCreateManyDepartmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProviderUpsertWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.ProviderWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProviderUpdateWithoutDepartmentInput, Prisma.ProviderUncheckedUpdateWithoutDepartmentInput>
+  create: Prisma.XOR<Prisma.ProviderCreateWithoutDepartmentInput, Prisma.ProviderUncheckedCreateWithoutDepartmentInput>
+}
+
+export type ProviderUpdateWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.ProviderWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProviderUpdateWithoutDepartmentInput, Prisma.ProviderUncheckedUpdateWithoutDepartmentInput>
+}
+
+export type ProviderUpdateManyWithWhereWithoutDepartmentInput = {
+  where: Prisma.ProviderScalarWhereInput
+  data: Prisma.XOR<Prisma.ProviderUpdateManyMutationInput, Prisma.ProviderUncheckedUpdateManyWithoutDepartmentInput>
+}
+
+export type ProviderScalarWhereInput = {
+  AND?: Prisma.ProviderScalarWhereInput | Prisma.ProviderScalarWhereInput[]
+  OR?: Prisma.ProviderScalarWhereInput[]
+  NOT?: Prisma.ProviderScalarWhereInput | Prisma.ProviderScalarWhereInput[]
+  id?: Prisma.IntFilter<"Provider"> | number
+  firstName?: Prisma.StringFilter<"Provider"> | string
+  lastName?: Prisma.StringFilter<"Provider"> | string
+  specialization?: Prisma.StringFilter<"Provider"> | string
+  phone?: Prisma.StringFilter<"Provider"> | string
+  email?: Prisma.StringFilter<"Provider"> | string
+  createdAt?: Prisma.DateTimeFilter<"Provider"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Provider"> | Date | string
+  departmentId?: Prisma.IntNullableFilter<"Provider"> | number | null
+}
+
+export type ProviderCreateManyDepartmentInput = {
+  id?: number
+  firstName: string
+  lastName: string
+  specialization: string
+  phone: string
+  email: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProviderUpdateWithoutDepartmentInput = {
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  specialization?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUpdateManyWithoutProviderNestedInput
+}
+
+export type ProviderUncheckedUpdateWithoutDepartmentInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  specialization?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutProviderNestedInput
+}
+
+export type ProviderUncheckedUpdateManyWithoutDepartmentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -544,7 +747,9 @@ export type ProviderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  departmentId?: boolean
   appointments?: boolean | Prisma.Provider$appointmentsArgs<ExtArgs>
+  department?: boolean | Prisma.Provider$departmentArgs<ExtArgs>
   _count?: boolean | Prisma.ProviderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["provider"]>
 
@@ -557,6 +762,8 @@ export type ProviderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  departmentId?: boolean
+  department?: boolean | Prisma.Provider$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["provider"]>
 
 export type ProviderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -568,6 +775,8 @@ export type ProviderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  departmentId?: boolean
+  department?: boolean | Prisma.Provider$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["provider"]>
 
 export type ProviderSelectScalar = {
@@ -579,20 +788,27 @@ export type ProviderSelectScalar = {
   email?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  departmentId?: boolean
 }
 
-export type ProviderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "specialization" | "phone" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["provider"]>
+export type ProviderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "specialization" | "phone" | "email" | "createdAt" | "updatedAt" | "departmentId", ExtArgs["result"]["provider"]>
 export type ProviderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | Prisma.Provider$appointmentsArgs<ExtArgs>
+  department?: boolean | Prisma.Provider$departmentArgs<ExtArgs>
   _count?: boolean | Prisma.ProviderCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ProviderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ProviderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ProviderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  department?: boolean | Prisma.Provider$departmentArgs<ExtArgs>
+}
+export type ProviderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  department?: boolean | Prisma.Provider$departmentArgs<ExtArgs>
+}
 
 export type $ProviderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Provider"
   objects: {
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    department: Prisma.$DepartmentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -603,6 +819,7 @@ export type $ProviderPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     email: string
     createdAt: Date
     updatedAt: Date
+    departmentId: number | null
   }, ExtArgs["result"]["provider"]>
   composites: {}
 }
@@ -998,6 +1215,7 @@ readonly fields: ProviderFieldRefs;
 export interface Prisma__ProviderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   appointments<T extends Prisma.Provider$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Provider$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  department<T extends Prisma.Provider$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Provider$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1035,6 +1253,7 @@ export interface ProviderFieldRefs {
   readonly email: Prisma.FieldRef<"Provider", 'String'>
   readonly createdAt: Prisma.FieldRef<"Provider", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Provider", 'DateTime'>
+  readonly departmentId: Prisma.FieldRef<"Provider", 'Int'>
 }
     
 
@@ -1289,6 +1508,10 @@ export type ProviderCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    */
   data: Prisma.ProviderCreateManyInput | Prisma.ProviderCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProviderIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1359,6 +1582,10 @@ export type ProviderUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many Providers to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProviderIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1449,6 +1676,25 @@ export type Provider$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * Provider.department
+ */
+export type Provider$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Department
+   */
+  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Department
+   */
+  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentInclude<ExtArgs> | null
+  where?: Prisma.DepartmentWhereInput
 }
 
 /**

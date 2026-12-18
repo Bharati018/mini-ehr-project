@@ -1,4 +1,3 @@
-
 import {
   IsString,
   IsNotEmpty,
@@ -8,12 +7,14 @@ import {
   IsOptional,
   IsIn,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 
 export class CreateAppointmentDto {
   @IsUUID()
   @IsNotEmpty()
   patientId!: string;
 
+  @Type(() => Number)
   @IsInt()
   providerId!: number;
 
@@ -26,6 +27,6 @@ export class CreateAppointmentDto {
 
   @IsOptional()
   @IsString()
-  @IsIn(['SCHEDULED', 'COMPLETED', 'CANCELLED'])
+  @IsIn(['SCHEDULED', 'CONFIRMED', 'COMPLETED', 'CANCELLED'])
   status?: string;
 }

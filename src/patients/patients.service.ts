@@ -50,12 +50,58 @@ async getPatientById(id: string) {
 
   return patient;
 }
+
+
+async searchPatients(name: string) {
+  return this.prisma.patient.findMany({
+    where: {
+      OR: [
+        {
+          firstName: {
+            contains: name,
+            mode: 'insensitive',
+          },
+        },
+        {
+          lastName: {
+            contains: name,
+            mode: 'insensitive',
+          },
+        },
+      ],
+    },
+  });
+}
+
 async getPatientsByGender(gender: string) {
   return this.prisma.patient.findMany({
     where: {
       gender: gender,
     },
   });
+}
+async getPatientsWithPagination(page: number, limit: number) {
+  const skip = (page - 1) * limit;
+
+  const [patients, total] = await Promise.all([
+    this.prisma.patient.findMany({
+      skip: skip,
+      take: limit,
+        orderBy: {
+        createdAt: 'asc',
+      },
+    }),
+
+    this.prisma.patient.count(),
+  ]);
+
+  return {
+    data: patients,
+    total: total,
+    page: page,
+    limit: limit,
+    totalPages: Math.ceil(total / limit),
+  };
 }
 async getMyDetails() {
   return this.prisma.patient.findMany();
