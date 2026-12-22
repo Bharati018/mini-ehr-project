@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   CanActivate,
@@ -14,21 +15,18 @@ export class JwtAuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
 
-    const authHeader = request.headers.authorization;
-
-    if (!authHeader) {
-      throw new UnauthorizedException('Token not found');
-    }
-
-    const token = authHeader.split(' ')[1];
+    // Step 1: Read token from Cookie
+    const token = request.cookies?.accessToken;
 
     if (!token) {
-      throw new UnauthorizedException('Invalid token format');
+      throw new UnauthorizedException('Access token not found');
     }
 
     try {
+      // Step 2: Verify JWT
       const payload = await this.jwtService.verifyAsync(token);
 
+      // Step 3: Attach user information
       request.user = payload;
 
       return true;

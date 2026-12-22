@@ -11,27 +11,54 @@ from '../common/interceptors/patient-response.interceptor.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 //import { UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
-
+import { ApiBearerAuth,ApiOperation,ApiTags,ApiParam,ApiQuery, } from '@nestjs/swagger';
+//import { ApiOperation } from '@nestjs/swagger';
+//import { ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse } from '@nestjs/swagger';
+import { PatientEntity } from './entities/patient.entity.js';
 
 @Controller('patients')
+@ApiTags('patients')
 @UseGuards(AuthGuard)
 export class PatientsController {
   constructor(
     private readonly patientsService: PatientsService,
   ) {}
 
-    @UseGuards(JwtAuthGuard)
-  @Get()
-   getAllPatients() {
-    return this.patientsService.getAllPatients();
-  }
+@UseGuards(JwtAuthGuard)
+@Get()
+@ApiOperation({
+  summary: 'Get all patients',
+  description: 'Fetch all registered patients from the database. JWT authentication is required.',
+})
+@ApiOkResponse({
+  description: 'Patients fetched successfully',
+  type: PatientEntity,
+  isArray: true,
+})
+@ApiBearerAuth()
+getAllPatients() {
+  return this.patientsService.getAllPatients();
+}
 
   @Post()
+  @ApiBearerAuth()
   createPatient(@Body() data: CreatePatientDto) {
     return this.patientsService.createPatient(data);
   }
 
   @Get('filter')
+  @ApiBearerAuth()
+  @ApiOperation({
+  summary: 'Filter patients by gender',
+})
+@ApiQuery({
+  name: 'gender',
+  required: true,
+  type: String,
+  example: 'MALE',
+  description: 'Filter patients by gender',
+})
 getPatientsByGender(@Query('gender') gender: string) {
   return this.patientsService.getPatientsByGender(gender);
 }
@@ -61,7 +88,16 @@ getPatientsWithPagination(
 }
 
   @Get(':id')
+  @ApiBearerAuth()
   @UseInterceptors(PatientResponseInterceptor)
+  @ApiOperation({
+  summary: 'Get patient by ID',
+})
+@ApiParam({
+  name: 'id',
+  description: 'Patient UUID',
+  example: '921f12c5-a7a2-4054-ba98-ff6bed50d9ef',
+})
 getPatientById(@Param('id') id: string) {
   return this.patientsService.getPatientById(id);
 }

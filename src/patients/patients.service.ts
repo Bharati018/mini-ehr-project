@@ -11,8 +11,12 @@ export class PatientsService {
   ) {}
 
   async getAllPatients() {
-    return this.prisma.patient.findMany();
-  }
+  return this.prisma.patient.findMany({
+    include: {
+      appointments: true,
+    },
+  });
+}
 
   async createPatient(data: CreatePatientDto) {
 
