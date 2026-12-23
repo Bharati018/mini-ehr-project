@@ -6,7 +6,6 @@ import {
 } from '@nestjs/common';
 
 import { Reflector } from '@nestjs/core';
-import { Request } from 'express';
 import { ROLES_KEY } from '../decorators/roles.decorator.js';
 
 @Injectable()
@@ -25,12 +24,12 @@ export class RoleGuard implements CanActivate {
       return true;
     }
 
-    const request = context.switchToHttp().getRequest<Request>();
+    const request = context.switchToHttp().getRequest<any>();
 
-    const userRole = request.headers['x-user-role'];
+    const userRole = request.session?.user?.role;
 
     if (
-      typeof userRole !== 'string' ||
+      !userRole ||
       !requiredRoles.includes(userRole.toUpperCase())
     ) {
       throw new ForbiddenException('You do not have permission');

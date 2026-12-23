@@ -10,22 +10,24 @@ import { PatientResponseInterceptor }
 from '../common/interceptors/patient-response.interceptor.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 //import { UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+//import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { ApiBearerAuth,ApiOperation,ApiTags,ApiParam,ApiQuery, } from '@nestjs/swagger';
 //import { ApiOperation } from '@nestjs/swagger';
 //import { ApiTags } from '@nestjs/swagger';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { PatientEntity } from './entities/patient.entity.js';
+import { SessionAuthGuard } from '../auth/guards/session-auth/session-auth.guard.js';
 
 @Controller('patients')
 @ApiTags('patients')
-@UseGuards(AuthGuard)
+//@UseGuards(AuthGuard)
+@UseGuards(SessionAuthGuard)
 export class PatientsController {
   constructor(
     private readonly patientsService: PatientsService,
   ) {}
 
-@UseGuards(JwtAuthGuard)
+@UseGuards(SessionAuthGuard)
 @Get()
 @ApiOperation({
   summary: 'Get all patients',

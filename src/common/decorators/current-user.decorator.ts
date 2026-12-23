@@ -8,7 +8,7 @@ export const CurrentUser = createParamDecorator(
 
     const request = ctx.switchToHttp().getRequest();
 
-    const user = request.user;
+    const user = request.session?.user;
 
     return data ? user?.[data] : user;
   },
